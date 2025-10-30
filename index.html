@@ -1,0 +1,1021 @@
+index.html
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark - Parcare Inteligentă</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-blue: #1a365d;
+            --cream: #f5f1e6;
+            --light-blue: #2d4a7c;
+            --accent: #e6b450;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--dark-blue);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 54, 93, 0.9), rgba(45, 74, 124, 0.9));
+            color: var(--text-light);
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--dark-blue);
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn:hover {
+            background-color: #d4a245;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            margin-left: 1rem;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: var(--dark-blue);
+        }
+        
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark-blue);
+            font-size: 2.2rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        
+        /* Harta Parcării */
+        .parking-map {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .parking-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .parking-spot {
+            background-color: var(--cream);
+            border-radius: 8px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid #ddd;
+            position: relative;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .parking-spot.available {
+            border-color: #4CAF50;
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+        
+        .parking-spot.occupied {
+            border-color: #F44336;
+            background-color: rgba(244, 67, 54, 0.1);
+        }
+        
+        .parking-spot.reserved {
+            border-color: #FF9800;
+            background-color: rgba(255, 152, 0, 0.1);
+        }
+        
+        .parking-spot.ev {
+            border-color: #2196F3;
+            background-color: rgba(33, 150, 243, 0.1);
+        }
+        
+        .spot-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .spot-status {
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+        
+        .status-available {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .status-occupied {
+            background-color: #F44336;
+            color: white;
+        }
+        
+        .status-reserved {
+            background-color: #FF9800;
+            color: white;
+        }
+        
+        .spot-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .legend-available {
+            background-color: #4CAF50;
+        }
+        
+        .legend-occupied {
+            background-color: #F44336;
+        }
+        
+        .legend-reserved {
+            background-color: #FF9800;
+        }
+        
+        .legend-ev {
+            background-color: #2196F3;
+        }
+        
+        .parking-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--dark-blue);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark-blue);
+        }
+        
+        /* Planuri și Prețuri */
+        .pricing {
+            background-color: white;
+        }
+        
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .pricing-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--dark-blue);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border-top-color: var(--accent);
+        }
+        
+        .pricing-card.featured:before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background-color: var(--accent);
+            color: var(--dark-blue);
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        
+        .pricing-header {
+            margin-bottom: 2rem;
+        }
+        
+        .pricing-name {
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .pricing-period {
+            color: #777;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .pricing-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Rezervare */
+        .reservation-form {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-blue);
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--dark-blue);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 54, 93, 0.2);
+        }
+        
+        /* Contact */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+            background-color: var(--cream);
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .contact-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-blue);
+        }
+        
+        .contact-card p {
+            word-break: break-all;
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--text-light);
+            padding: 4rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column a {
+            color: var(--cream);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--light-blue);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark-blue);
+                padding: 1rem 0;
+                box-shadow: var(--shadow);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+                display: block;
+            }
+            
+            .parking-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .legend {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-parking"></i></span>
+                <h1>SmartPark</h1>
+            </div>
+            <div class="mobile-menu"><i class="fas fa-bars"></i></div>
+            <nav>
+                <ul>
+                    <li><a href="#acasa">Acasă</a></li>
+                    <li><a href="#harta">Harta Parcării</a></li>
+                    <li><a href="#planuri">Planuri & Prețuri</a></li>
+                    <li><a href="#rezervare">Rezervare</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="acasa">
+        <div class="container hero-content fade-in">
+            <h2>Parcare Inteligentă Deschisă</h2>
+            <p>10 locuri de parcare în aer liber, cu 4 stații de încărcare pentru vehicule electrice. Rezervă online, plătește digital, parchează fără griji.</p>
+            <div>
+                <a href="#rezervare" class="btn">Rezervă acum</a>
+                <a href="#planuri" class="btn btn-outline">Vezi planuri</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Harta Parcării -->
+    <section id="harta">
+        <div class="container">
+            <h2 class="section-title">Harta Parcării</h2>
+            <div class="parking-map fade-in">
+                <p style="text-align: center; margin-bottom: 1rem;">Parcarea noastră are 10 locuri în aer liber, dintre care 4 sunt stații de încărcare pentru vehicule electrice (EV).</p>
+                
+                <div class="parking-grid">
+                    <!-- Locurile 1-5 -->
+                    <div class="parking-spot available" data-spot="1">
+                        <div class="spot-icon"><i class="fas fa-car"></i></div>
+                        <div class="spot-number">1</div>
+                        <div class="spot-status status-available">Disponibil</div>
+                    </div>
+                    <div class="parking-spot occupied" data-spot="2">
+                        <div class="spot-icon"><i class="fas fa-car"></i></div>
+                        <div class="spot-number">2</div>
+                        <div class="spot-status status-occupied">Ocupat</div>
+                    </div>
+                    <div class="parking-spot available ev" data-spot="3">
+                        <div class="spot-icon"><i class="fas fa-charging-station"></i></div>
+                        <div class="spot-number">3</div>
+                        <div class="spot-status status-available">EV Disponibil</div>
+                    </div>
+                    <div class="parking-spot reserved ev" data-spot="4">
+                        <div class="spot-icon"><i class="fas fa-charging-station"></i></div>
+                        <div class="spot-number">4</div>
+                        <div class="spot-status status-reserved">EV Rezervat</div>
+                    </div>
+                    <div class="parking-spot available" data-spot="5">
+                        <div class="spot-icon"><i class="fas fa-car"></i></div>
+                        <div class="spot-number">5</div>
+                        <div class="spot-status status-available">Disponibil</div>
+                    </div>
+                    
+                    <!-- Locurile 6-10 -->
+                    <div class="parking-spot occupied" data-spot="6">
+                        <div class="spot-icon"><i class="fas fa-car"></i></div>
+                        <div class="spot-number">6</div>
+                        <div class="spot-status status-occupied">Ocupat</div>
+                    </div>
+                    <div class="parking-spot available ev" data-spot="7">
+                        <div class="spot-icon"><i class="fas fa-charging-station"></i></div>
+                        <div class="spot-number">7</div>
+                        <div class="spot-status status-available">EV Disponibil</div>
+                    </div>
+                    <div class="parking-spot available ev" data-spot="8">
+                        <div class="spot-icon"><i class="fas fa-charging-station"></i></div>
+                        <div class="spot-number">8</div>
+                        <div class="spot-status status-available">EV Disponibil</div>
+                    </div>
+                    <div class="parking-spot occupied" data-spot="9">
+                        <div class="spot-icon"><i class="fas fa-car"></i></div>
+                        <div class="spot-number">9</div>
+                        <div class="spot-status status-occupied">Ocupat</div>
+                    </div>
+                    <div class="parking-spot available" data-spot="10">
+                        <div class="spot-icon"><i class="fas fa-car"></i></div>
+                        <div class="spot-number">10</div>
+                        <div class="spot-status status-available">Disponibil</div>
+                    </div>
+                </div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color legend-available"></div>
+                        <span>Disponibil</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-occupied"></div>
+                        <span>Ocupat</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-reserved"></div>
+                        <span>Rezervat</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-ev"></div>
+                        <span>Încărcare EV</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="parking-stats fade-in">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-spots">10</div>
+                    <p>Locuri totale</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="available-spots">5</div>
+                    <p>Disponibile</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="occupied-spots">4</div>
+                    <p>Ocupate</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="ev-spots">4</div>
+                    <p>Stații EV</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planuri și Prețuri -->
+    <section class="pricing" id="planuri">
+        <div class="container">
+            <h2 class="section-title">Planuri & Prețuri</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card fade-in">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Standard</h3>
+                        <div class="pricing-price">5 RON</div>
+                        <div class="pricing-period">prima oră</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>3 RON/oră următoare</li>
+                        <li>25 RON/zi completă</li>
+                        <li>Acces 24/7</li>
+                        <li>Notificări SMS</li>
+                        <li>Asistență basic</li>
+                    </ul>
+                    <a href="#rezervare" class="btn">Alege planul</a>
+                </div>
+                
+                <div class="pricing-card featured fade-in">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">EV Premium</h3>
+                        <div class="pricing-price">8 RON</div>
+                        <div class="pricing-period">prima oră</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>5 RON/oră următoare</li>
+                        <li>40 RON/zi completă</li>
+                        <li>Încărcare gratuită EV</li>
+                        <li>Loc preferențial</li>
+                        <li>Asistență prioritară</li>
+                    </ul>
+                    <a href="#rezervare" class="btn">Alege planul</a>
+                </div>
+                
+                <div class="pricing-card fade-in">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Abonament EV</h3>
+                        <div class="pricing-price">450 RON</div>
+                        <div class="pricing-period">pe lună</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Acces nelimitat la stațiile EV</li>
+                        <li>Încărcare gratuită nelimitată</li>
+                        <li>Rezervări prioritate</li>
+                        <li>Notificări personalizate</li>
+                        <li>Asistență dedicată</li>
+                    </ul>
+                    <a href="#rezervare" class="btn">Alege planul</a>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 2rem; font-style: italic; color: #666;">Toate planurile includ parcare în aer liber, securitate 24/7 și plăți digitale sigure.</p>
+        </div>
+    </section>
+
+    <!-- Rezervare -->
+    <section id="rezervare">
+        <div class="container">
+            <h2 class="section-title">Rezervă Locul de Parcare</h2>
+            <div class="reservation-form fade-in">
+                <form id="parking-reservation">
+                    <div class="form-group">
+                        <label for="name">Nume complet</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicle">Număr înmatriculare</label>
+                        <input type="text" id="vehicle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="plan">Selectează planul</label>
+                        <select id="plan" required>
+                            <option value="">Alege un plan</option>
+                            <option value="standard">Standard (5 RON/oră)</option>
+                            <option value="ev">EV Premium (8 RON/oră)</option>
+                            <option value="abonament">Abonament EV (450 RON/lună)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="spot">Selectează locul</label>
+                        <select id="spot" required>
+                            <option value="">Alege un loc disponibil</option>
+                            <option value="1">Locul 1 (Standard)</option>
+                            <option value="3">Locul 3 (EV)</option>
+                            <option value="5">Locul 5 (Standard)</option>
+                            <option value="7">Locul 7 (EV)</option>
+                            <option value="8">Locul 8 (EV)</option>
+                            <option value="10">Locul 10 (Standard)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Data</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Ora sosirii</label>
+                        <input type="time" id="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Durată</label>
+                        <select id="duration" required>
+                            <option value="">Selectează durata</option>
+                            <option value="1">1 oră</option>
+                            <option value="2">2 ore</option>
+                            <option value="3">3 ore</option>
+                            <option value="4">4 ore</option>
+                            <option value="8">8 ore</option>
+                            <option value="24">Toată ziua</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Rezervă acum</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-info">
+                <div class="contact-card fade-in">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h3>Adresă</h3>
+                        <p>Strada Stadionului Nr. 5</p>
+                        <p>Liceul cu Program Sportiv Galați</p>
+                    </div>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h3>Email</h3>
+                        <p>robotica.cexgalalati@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <h3>Program Parcare</h3>
+                        <p>Luni - Duminică: 06:00 - 24:00</p>
+                        <p>Acces non-stop pentru rezervări</p>
+                    </div>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon"><i class="fas fa-charging-station"></i></div>
+                    <div>
+                        <h3>Stații EV</h3>
+                        <p>4 stații de încărcare rapidă</p>
+                        <p>Compatibile cu toate vehiculele electrice</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SmartPark</h3>
+                    <p>Parcare inteligentă în aer liber cu 10 locuri, inclusiv 4 stații de încărcare pentru vehicule electrice.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Linkuri rapide</h3>
+                    <ul>
+                        <li><a href="#acasa">Acasă</a></li>
+                        <li><a href="#harta">Harta Parcării</a></li>
+                        <li><a href="#planuri">Planuri & Prețuri</a></li>
+                        <li><a href="#rezervare">Rezervare</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicii</h3>
+                    <ul>
+                        <li><a href="#rezervare">Rezervare online</a></li>
+                        <li><a href="#planuri">Abonamente EV</a></li>
+                        <li><a href="#harta">Încărcare EV</a></li>
+                        <li><a href="#contact">Asistență 24/7</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Termeni și condiții</a></li>
+                        <li><a href="#">Politica de confidențialitate</a></li>
+                        <li><a href="#">Politica cookies</a></li>
+                        <li><a href="#">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 SmartPark. Toate drepturile rezervate.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Meniu mobil
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // Actualizare statistici în timp real (simulat)
+        function updateParkingStats() {
+            const spots = document.querySelectorAll('.parking-spot');
+            let availableCount = 0;
+            let occupiedCount = 0;
+            
+            spots.forEach(spot => {
+                if (Math.random() < 0.1) {
+                    if (spot.classList.contains('available')) {
+                        spot.classList.remove('available');
+                        spot.classList.add('occupied');
+                        spot.querySelector('.spot-status').textContent = spot.classList.contains('ev') ? 'EV Ocupat' : 'Ocupat';
+                        spot.querySelector('.spot-status').className = 'spot-status status-occupied';
+                    } else if (spot.classList.contains('occupied') && !spot.classList.contains('reserved')) {
+                        spot.classList.remove('occupied');
+                        spot.classList.add('available');
+                        spot.querySelector('.spot-status').textContent = spot.classList.contains('ev') ? 'EV Disponibil' : 'Disponibil';
+                        spot.querySelector('.spot-status').className = 'spot-status status-available';
+                    }
+                }
+                
+                if (spot.classList.contains('available')) {
+                    availableCount++;
+                } else if (spot.classList.contains('occupied') || spot.classList.contains('reserved')) {
+                    occupiedCount++;
+                }
+            });
+            
+            document.getElementById('available-spots').textContent = availableCount;
+            document.getElementById('occupied-spots').textContent = occupiedCount;
+        }
+        
+        // Actualizează statisticile la fiecare 10 secunde
+        setInterval(updateParkingStats, 10000);
+        
+        // Formular de rezervare
+        document.getElementById('parking-reservation').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const spotNumber = document.getElementById('spot').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            
+            if (spotNumber && date && time) {
+                const spotElement = document.querySelector(`.parking-spot[data-spot="${spotNumber}"]`);
+                if (spotElement && !spotElement.classList.contains('occupied')) {
+                    spotElement.classList.remove('available');
+                    spotElement.classList.add('reserved');
+                    spotElement.querySelector('.spot-status').textContent = spotElement.classList.contains('ev') ? 'EV Rezervat' : 'Rezervat';
+                    spotElement.querySelector('.spot-status').className = 'spot-status status-reserved';
+                    
+                    const availableSpots = parseInt(document.getElementById('available-spots').textContent) - 1;
+                    document.getElementById('available-spots').textContent = availableSpots;
+                    
+                    alert(`Locul ${spotNumber} a fost rezervat cu succes pentru ${date} la ora ${time}! Vei primi un email
